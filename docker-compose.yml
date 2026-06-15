@@ -41,7 +41,7 @@ services:
       dockerfile: Dockerfile
     environment:
       APPLICATION_TYPE: wordpress
-      WP_TARGET_PLUGIN: photo-gallery    
+      WP_TARGET_PLUGIN: quick-event-manager
       FUZZER_COVERAGE_PATH: /var/www/html/
       FUZZER_COMPRESS: 1
       REQUIRES_DB: 1
@@ -116,20 +116,20 @@ services:
     tty: true # docker run -t
 
 
-  fuzzer-wordpress-nmedia-user-file-uploader-1:
+  fuzzer-wordpress-show-all-comments-in-one-page-1:
     build:
       context: ./fuzzer
       dockerfile: Dockerfile
     environment:
       PYTHONUNBUFFERED: 1
       FUZZER_NODE_ID: 1
-      FUZZER_CONFIG: wordpress/nmedia-user-file-uploader
+      FUZZER_CONFIG: wordpress/show-all-comments-in-one-page
       FUZZER_CLEANUP: 1
       FUZZER_COMPRESS: 1
     volumes:
       - ./fuzzer:/app
       - shared-tmpfs:/shared-tmpfs
-      - sync-tmpfs-wordpress-nmedia-user-file-uploader:/sync-tmpfs
+      - sync-tmpfs-wordpress-show-all-comments-in-one-page:/sync-tmpfs
 
 
 volumes:
@@ -139,7 +139,7 @@ volumes:
       type: "tmpfs"
       device: "tmpfs"
       o: "size=1024m,uid=1000"
-  sync-tmpfs-wordpress-nmedia-user-file-uploader:
+  sync-tmpfs-wordpress-show-all-comments-in-one-page:
     driver: local
     driver_opts:
       type: "tmpfs"
